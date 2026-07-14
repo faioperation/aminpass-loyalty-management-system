@@ -1,0 +1,78 @@
+# =============================================================================
+# Root .gitignore — AminPass Loyalty Management System
+# =============================================================================
+
+# ── Environment files ─────────────────────────────────────────────────────────
+.env
+.env.*
+!.env.example
+
+# ── Node.js ───────────────────────────────────────────────────────────────────
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# ── Next.js ───────────────────────────────────────────────────────────────────
+frontend/.next/
+frontend/out/
+
+# ── Prisma generated ─────────────────────────────────────────────────────────
+backend/src/generated/
+# Migrations are committed — they are the source of truth for the DB schema
+
+# ── Uploads (user files — use S3/volumes in production) ──────────────────────
+backend/uploads/
+
+# ── Sensitive credentials — NEVER commit these ───────────────────────────────
+# Apple Wallet
+backend/certs/
+backend/*.p12
+backend/*.p8
+backend/*.pem
+backend/*.cer
+backend/*.key
+backend/CertificateSigningRequest.certSigningRequest
+backend/AuthKey_C3ADY65UHD.p8
+backend/apple_wallet.p12
+
+# Android signing
+app/upload-keystore.jks
+app/upload_certificate.pem
+
+# Firebase / Google Service Accounts
+*firebase-adminsdk*.json
+firebase-service-account.json
+service-account.json
+google-wallet-service-account.json
+
+# ── Flutter ───────────────────────────────────────────────────────────────────
+app/.dart_tool/
+app/build/
+app/.flutter-plugins
+app/.flutter-plugins-dependencies
+app/.pub-cache/
+
+# ── Docker ────────────────────────────────────────────────────────────────────
+# Keep Dockerfiles, ignore build artifacts
+*.tar
+
+# ── IDE / OS ──────────────────────────────────────────────────────────────────
+.DS_Store
+.vscode/
+.idea/
+*.swp
+*.swo
+Thumbs.db
+
+# ── Logs ─────────────────────────────────────────────────────────────────────
+logs/
+*.log
+
+# ── Test coverage ─────────────────────────────────────────────────────────────
+coverage/
+
+# ── Misc ──────────────────────────────────────────────────────────────────────
+.cache/
+tmp/

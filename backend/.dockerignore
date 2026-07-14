@@ -1,0 +1,51 @@
+node_modules
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Build outputs
+dist
+build
+
+# Test coverage
+coverage
+
+# Sensitive credentials — NEVER embed in image
+*.p12
+*.p8
+*.pem
+*.cer
+certs/
+firebase-service-account.json
+*firebase-adminsdk*.json
+service-account.json
+google-wallet-service-account.json
+AuthKey_C3ADY65UHD.p8
+CertificateSigningRequest.certSigningRequest
+apple_wallet.p12
+
+# Uploaded user files (served from volume)
+uploads/
+
+# IDE / OS
+.DS_Store
+.vscode
+.idea
+*.swp
+
+# Prisma generated
+src/generated/
+
+# Logs
+logs/
+*.log
+
+# Git
+.git
+.gitignore

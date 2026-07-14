@@ -1,8 +1,10 @@
-# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+# =============================================================================
+# Backend .gitignore
+# =============================================================================
 
-# dependencies
-/node_modules
-/.pnp
+# ── Dependencies ──────────────────────────────────────────────────────────────
+node_modules/
+.pnp
 .pnp.*
 .yarn/*
 !.yarn/patches
@@ -10,49 +12,56 @@
 !.yarn/releases
 !.yarn/versions
 
-# testing
-/coverage
+# ── Environment files ─────────────────────────────────────────────────────────
+.env
+.env.*
+!.env.example
 
-# next.js
-/.next/
-/out/
+# ── Build / Generated ─────────────────────────────────────────────────────────
+dist/
+build/
+src/generated/
+coverage/
 
-# production
-/build
+# ── Prisma — keep schema and migrations, ignore generated client ──────────────
+# (Prisma client is generated via `prisma generate` at build/deploy time)
 
-# misc
-.DS_Store
+# ── Uploaded user files (served from volume in production) ───────────────────
+uploads/
+
+# ── Sensitive credentials — NEVER commit these ───────────────────────────────
+certs/
+*.p12
+*.p8
 *.pem
+*.cer
+*.key
+*.csr
+CertificateSigningRequest.certSigningRequest
+AuthKey_C3ADY65UHD.p8
+apple_wallet.p12
 
-# debug
+# ── Firebase / Google service accounts ───────────────────────────────────────
+firebase-service-account.json
+*firebase-adminsdk*.json
+service-account.json
+google-wallet-service-account.json
+
+# ── Android keystore ─────────────────────────────────────────────────────────
+upload-keystore.jks
+upload_certificate.pem
+
+# ── Logs ─────────────────────────────────────────────────────────────────────
+logs/
+*.log
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 
-# env files (can opt-in for committing if needed)
-.env*
-
-# vercel
-.vercel
-
-# typescript
-*.tsbuildinfo
-next-env.d.ts
-
-/src/generated/prisma
-
-service-account.json
-
-# upload files
-/uploads
-
-firebase-service-account.json
-*.json
-
-# apple wallet 
-/AuthKey_C3ADY65UHD.p8
-
-*firebase-adminsdk*.json
-
-firebase-service-account.json
+# ── IDE / OS ──────────────────────────────────────────────────────────────────
+.DS_Store
+.vscode/
+.idea/
+*.swp
+Thumbs.db
